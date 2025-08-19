@@ -1,0 +1,32 @@
+class Solution {
+  public:
+    vector<int> farMin(vector<int>& arr) {
+        // code here
+        int n=arr.size();
+        vector<int>suffix(n);
+        suffix[n-1]=arr[n-1];
+        for(int i=n-2;i>=0;i--){
+            suffix[i]=min(arr[i],suffix[i+1]);
+        }
+        vector<int>store(n);
+        for(int i=0 ; i<n;i++){
+            int val=arr[i];
+            int k=i+1;
+            int l=n-1;
+            int mid;
+            int idx=-1;
+            while(k<=l){
+             mid=(k+l)/2;
+            if(suffix[mid]<val){
+                idx=mid;
+                k=mid+1;
+            }
+            else l=mid-1;
+            }
+            if(idx==-1)store[i]=-1;
+            else store[i]=idx;
+        }
+        
+        return store;
+    }
+};
